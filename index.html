@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>LEOMI Appliance Solutions — Nairobi &amp; Kiambu</title>
+  <meta name="description" content="Fast, reliable appliance repair in Nairobi and Kiambu County. Call 0796 844 777.">
+  <style>
+    :root{ --navy:#0E2A4D; --gold:#F5B400; --cream:#F8F5EC; --ink:#101828; }
+    *{box-sizing:border-box}
+    body{ margin:0; font-family:system-ui,-apple-system,Segoe UI,Roboto,'Work Sans',sans-serif; background:var(--cream); color:var(--ink); }
+    header{ background:var(--navy); color:white; padding:16px; }
+    .wrap{ max-width:980px; margin:0 auto; padding:0 18px; }
+    .logo{ display:flex; gap:12px; align-items:center }
+    .logo .name{ font-weight:800; letter-spacing:1px }
+    .hero{ background:linear-gradient(0deg, rgba(14,42,77,0.95), rgba(14,42,77,0.95)); color:#fff; padding:48px 0; }
+    .hero-grid{ display:flex; gap:28px; align-items:center; flex-wrap:wrap }
+    .hero-copy{ flex:1 1 360px }
+    .headline{ font-size:28px; margin:0 0 12px }
+    .lede{ margin:0 0 18px; color:#D6E0EE }
+    .hero-visual{ flex:0 0 320px; display:flex; justify-content:center }
+    .hero-visual img{ max-width:100%; border-radius:10px; box-shadow:0 10px 30px rgba(0,0,0,0.25); }
+    .btn{ display:inline-block; padding:10px 16px; border-radius:8px; text-decoration:none; font-weight:700 }
+    .btn-gold{ background:var(--gold); color:var(--navy); }
+    .btn-outline{ border:2px solid rgba(255,255,255,0.18); color:#fff }
+    main{ padding:36px 0 }
+    footer{ background:#0B1A2A; color:#B9C6DA; padding:28px 0 }
+    @media (max-width:720px){ .hero-grid{ flex-direction:column-reverse; } .hero-visual{ width:100% } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <div class="logo">
+        <div style="width:40px;height:40px;background:var(--gold);border-radius:6px"></div>
+        <div>
+          <div class="name">LEOMI</div>
+          <div style="font-size:12px; color:#FFDDA0">Appliance Solutions</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <h1 class="headline">Keeping your home running smoothly.</h1>
+        <p class="lede">Same-week appliance repair from technicians who show up on time, diagnose the real problem, and fix it right the first time — fridges, washers, ACs, microwaves, ovens and cooktops.</p>
+        <p>
+          <a href="tel:+254796844777" class="btn btn-gold">Call 0796 844 777</a>
+          <a href="#services" class="btn btn-outline" style="margin-left:10px">See what we fix</a>
+        </p>
+      </div>
+      <div class="hero-visual">
+        <img src="/profile.jpeg" alt="LEOMI technician" />
+      </div>
+    </div>
+  </section>
+
+  <main class="wrap">
+    <section id="services">
+      <h2>Services</h2>
+      <p>Refrigerator, Washing Machine, Air Conditioner, Microwave, Oven &amp; Cooktop repairs. One technician for your home.</p>
+    </section>
+
+    <section id="contact" style="margin-top:28px">
+      <h3>Contact</h3>
+      <p><strong>Phone:</strong> <a href="tel:+254796844777">0796 844 777</a></p>
+      <p><strong>Email:</strong> <a href="mailto:mwangemileonard50@gmail.com">mwangemileonard50@gmail.com</a></p>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap" style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+      <div>© <span id="year">2026</span> LEOMI Appliance Solutions</div>
+      <div>Fast. Reliable. Trusted.</div>
+    </div>
+  </footer>
+
+  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>
