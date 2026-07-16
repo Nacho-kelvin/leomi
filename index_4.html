@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LEOMI Appliance Solutions — Nairobi &amp; Kiambu Appliance Repair</title>
+<meta name="description" content="Fast, reliable appliance repair in Nairobi and Kiambu County. Refrigerators, washing machines, air conditioners, microwaves, ovens and cooktops. Call 0796 844 777.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=IBM+Plex+Mono:wght@500;600&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy-deep:#081428;
+    --navy:#0E2A4D;
+    --navy-soft:#16345C;
+    --gold:#F5B400;
+    --gold-light:#FFDD6B;
+    --cream:#F8F5EC;
+    --ink:#101828;
+    --steel:#66707E;
+    --line:#22406B;
+    --radius-tag:10px;
+    --max:1180px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    font-family:'Work Sans', sans-serif;
+    color:var(--ink);
+    background:var(--cream);
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,.display{
+    font-family:'Archivo Black', sans-serif;
+    line-height:1.05;
+    margin:0;
+    letter-spacing:0.5px;
+  }
+  .mono{ font-family:'IBM Plex Mono', monospace; letter-spacing:0.08em; }
+  a{ color:inherit; text-decoration:none; }
+  img{max-width:100%; display:block;}
+  .wrap{ max-width:var(--max); margin:0 auto; padding:0 24px; }
+  section{ padding:88px 0; }
+  .eyebrow{
+    font-family:'IBM Plex Mono', monospace;
+    text-transform:uppercase;
+    font-size:12.5px;
+    letter-spacing:0.18em;
+    font-weight:600;
+    color:var(--gold);
+    display:flex; align-items:center; gap:10px;
+    margin-bottom:14px;
+  }
+  .eyebrow::before{
+    content:"";
+    width:26px; height:2px; background:var(--gold);
+  }
+  .light .eyebrow{ color:#B45F00; }
+  .light .eyebrow::before{ background:#B45F00; }
+
+  /* ---------- NAV ---------- */
+  header{
+    position:sticky; top:0; z-index:50;
+    background:var(--navy-deep);
+    border-bottom:1px solid rgba(255,255,255,0.08);
+  }
+  nav.wrap{
+    display:flex; align-items:center; justify-content:space-between;
+    height:78px;
+  }
+  .logo{ display:flex; align-items:center; gap:12px; }
+  .logo svg{ width:34px; height:34px; }
+  .logo-text{ color:#fff; }
+  .logo-text .top{ font-family:'Archivo Black'; font-size:19px; letter-spacing:1px; }
+  .logo-text .sub{ font-family:'IBM Plex Mono'; font-size:9.5px; color:var(--gold); letter-spacing:0.14em; }
+  .nav-links{ display:flex; gap:34px; }
+  .nav-links a{
+    color:#D9E1EE; font-size:14.5px; font-weight:500;
+    position:relative; padding:6px 0;
+  }
+  .nav-links a:hover{ color:#fff; }
+  .nav-cta{ display:flex; align-items:center; gap:16px; }
+  .btn{
+    display:inline-flex; align-items:center; gap:9px;
+    font-weight:700; font-size:14.5px;
+    padding:12px 22px; border-radius:6px;
+    border:2px solid transparent; cursor:pointer;
+    transition:transform .15s ease, box-shadow .15s ease;
+  }
+  .btn:hover{ transform:translateY(-1px); }
+  .btn-gold{ background:var(--gold); color:var(--navy-deep); }
+  .btn-gold:hover{ box-shadow:0 8px 20px rgba(245,180,0,0.35); }
+  .btn-outline{ border-color:rgba(255,255,255,0.35); color:#fff; }
+  .btn-outline:hover{ border-color:#fff; }
+  .btn-navy{ background:var(--navy); color:#fff; }
+  .btn-navy:hover{ box-shadow:0 8px 20px rgba(14,42,77,0.35); }
+  .burger{ display:none; flex-direction:column; gap:5px; background:none; border:none; cursor:pointer; padding:6px; }
+  .burger span{ width:24px; height:2px; background:#fff; border-radius:2px; }
+  .mobile-panel{
+    display:none; flex-direction:column; gap:2px;
+    background:var(--navy-deep); border-top:1px solid rgba(255,255,255,0.08);
+    padding:10px 24px 22px;
+  }
+  .mobile-panel a{ color:#D9E1EE; padding:12px 0; font-size:15px; border-bottom:1px solid rgba(255,255,255,0.06); }
+  .mobile-panel.open{ display:flex; }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    background:var(--navy-deep);
+    color:#fff;
+    padding:0;
+    overflow:hidden;
+  }
+  .hero-grid{
+    display:grid; grid-template-columns:1.05fr 0.95fr;
+    align-items:center; gap:40px;
+    min-height:600px;
+  }
+  .hero-copy{ padding:70px 0; }
+  .hero-copy .headline{ font-size:clamp(34px, 4.6vw, 54px); color:#fff; }
+  .hero-copy .headline .accent{ color:var(--gold); }
+  .hero-copy .lede{
+    margin-top:22px; font-size:17px; color:#C7D2E3; max-width:480px; line-height:1.65;
+  }
+  .hero-tagline{
+    margin-top:20px; display:inline-flex; align-items:center; gap:10px;
+    font-family:'IBM Plex Mono'; font-size:13px; color:var(--gold-light); letter-spacing:0.05em;
+  }
+  .hero-tagline svg{ width:14px; height:14px; }
+  .hero-actions{ display:flex; gap:16px; margin-top:34px; flex-wrap:wrap; }
+  .hero-visual{
+    position:relative; height:100%;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .hero-visual img{
+    border-radius:14px;
+    box-shadow:0 30px 60px rgba(0,0,0,0.45);
+    max-height:640px; width:auto;
+  }
+
+  /* ---------- TRUST STRIP ---------- */
+  .trust{
+    background:var(--gold);
+    color:var(--navy-deep);
+  }
+  .trust .wrap{
+    display:flex; flex-wrap:wrap; gap:28px 44px; justify-content:center;
+    padding:20px 24px;
+  }
+  .trust-item{ display:flex; align-items:center; gap:10px; font-weight:700; font-size:14.5px; }
+  .trust-item svg{ width:20px; height:20px; flex-shrink:0; }
+
+  /* ---------- SECTION HEADS ---------- */
+  .sec-head{ max-width:640px; margin-bottom:50px; }
+  .sec-head h2{ font-size:clamp(26px,3.2vw,38px); }
+  .sec-head p{ margin-top:14px; color:var(--steel); font-size:16px; line-height:1.6; }
+  .light .sec-head h2{ color:var(--navy-deep); }
+
+  /* ---------- SERVICE TAG (signature element) ---------- */
+  .tag-grid{
+    display:grid; grid-template-columns:repeat(auto-fit, minmax(230px,1fr));
+    gap:34px 26px;
+  }
+  .tag{
+    position:relative;
+    background:#fff;
+    border:1.5px dashed #C9CFD8;
+    border-radius:var(--radius-tag);
+    padding:30px 24px 26px;
+    box-shadow:0 10px 24px rgba(16,24,40,0.05);
+  }
+  .tag::before{
+    content:"";
+    position:absolute; top:-11px; left:26px;
+    width:22px; height:22px; border-radius:50%;
+    background:var(--cream);
+    border:1.5px dashed #C9CFD8;
+  }
+  .tag::after{
+    content:"";
+    position:absolute; top:-2px; left:33px;
+    width:8px; height:8px; border-radius:50%;
+    background:var(--navy-deep);
+  }
+  .tag .tag-no{
+    font-family:'IBM Plex Mono'; font-size:11px; color:var(--steel);
+    letter-spacing:0.1em; margin-bottom:14px; display:block;
+  }
+  .tag .icon-wrap{
+    width:52px; height:52px; border-radius:10px;
+    background:var(--navy-deep);
+    display:flex; align-items:center; justify-content:center;
+    margin-bottom:18px;
+  }
+  .tag .icon-wrap svg{ width:26px; height:26px; stroke:var(--gold); }
+  .tag h3{ font-size:18px; color:var(--navy-deep); font-family:'Work Sans'; font-weight:700; letter-spacing:0; }
+  .tag p{ margin-top:10px; font-size:14.5px; color:var(--steel); line-height:1.6; }
+  .tag ul{ margin:12px 0 0; padding-left:18px; color:var(--steel); font-size:13.5px; line-height:1.7; }
+
+  /* ---------- WHY US ---------- */
+  .why{ background:var(--navy-deep); color:#fff; }
+  .why-grid{
+    display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+    gap:2px; background:rgba(255,255,255,0.08); border-radius:14px; overflow:hidden;
+  }
+  .why-item{
+    background:var(--navy-deep); padding:34px 28px;
+  }
+  .why-item .icon-wrap{
+    width:46px; height:46px; border-radius:50%;
+    background:var(--gold); display:flex; align-items:center; justify-content:center;
+    margin-bottom:20px;
+  }
+  .why-item .icon-wrap svg{ width:24px; height:24px; stroke:var(--navy-deep); }
+  .why-item h3{ font-size:16.5px; font-family:'Work Sans'; font-weight:700; color:#fff; letter-spacing:0; }
+  .why-item p{ margin-top:10px; font-size:14px; color:#AEBBD1; line-height:1.6; }
+
+  /* ---------- PROCESS ---------- */
+  .process-row{
+    display:grid; grid-template-columns:repeat(4,1fr); gap:0;
+    position:relative;
+  }
+  .process-row::before{
+    content:""; position:absolute; top:24px; left:6%; right:6%; height:2px;
+    background:repeating-linear-gradient(90deg, #D8B24A 0 10px, transparent 10px 20px);
+    z-index:0;
+  }
+  .process-step{ position:relative; z-index:1; padding-right:16px; }
+  .process-num{
+    width:48px; height:48px; border-radius:50%;
+    background:var(--navy-deep); color:var(--gold);
+    display:flex; align-items:center; justify-content:center;
+    font-family:'IBM Plex Mono'; font-weight:600; font-size:16px;
+    margin-bottom:20px; border:3px solid var(--cream);
+  }
+  .process-step h3{ font-size:16px; font-family:'Work Sans'; font-weight:700; color:var(--navy-deep); letter-spacing:0; }
+  .process-step p{ margin-top:8px; font-size:13.5px; color:var(--steel); line-height:1.6; }
+
+  /* ---------- SERVICE AREA ---------- */
+  .area{
+    display:grid; grid-template-columns:1fr 1fr; gap:60px; align-items:center;
+  }
+  .area-list{ display:grid; grid-template-columns:1fr 1fr; gap:8px 30px; margin-top:22px; }
+  .area-list div{
+    display:flex; align-items:center; gap:9px;
+    font-size:14.5px; color:var(--navy-deep); font-weight:500;
+    padding:9px 0; border-bottom:1px solid #E7E2D6;
+  }
+  .area-list svg{ width:14px; height:14px; flex-shrink:0; stroke:var(--gold); }
+  .area-map{
+    background:var(--navy-deep); border-radius:16px; padding:40px;
+    color:#fff; position:relative; overflow:hidden;
+  }
+  .area-map .pin-badge{
+    display:inline-flex; align-items:center; gap:10px;
+    background:var(--gold); color:var(--navy-deep);
+    padding:9px 16px; border-radius:30px; font-weight:700; font-size:13px;
+    margin-bottom:22px;
+  }
+  .area-map h3{ font-size:24px; color:#fff; }
+  .area-map p{ color:#B9C6DA; margin-top:12px; font-size:14.5px; line-height:1.6; }
+  .area-map .base{
+    margin-top:26px; padding-top:22px; border-top:1px solid rgba(255,255,255,0.15);
+    font-family:'IBM Plex Mono'; font-size:12.5px; color:var(--gold-light); letter-spacing:0.05em;
+  }
+
+  /* ---------- TESTIMONIALS ---------- */
+  .test-grid{
+    display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:26px;
+  }
+  .test-tag{
+    background:#fff; border-radius:var(--radius-tag);
+    border:1.5px dashed #C9CFD8; padding:28px 26px; position:relative;
+  }
+  .test-tag::before{
+    content:"";
+    position:absolute; top:-11px; left:26px;
+    width:22px; height:22px; border-radius:50%;
+    background:var(--cream); border:1.5px dashed #C9CFD8;
+  }
+  .test-tag .stars{ color:var(--gold); font-size:15px; letter-spacing:2px; margin-bottom:14px; display:block; }
+  .test-tag p{ font-size:14.5px; color:var(--ink); line-height:1.7; }
+  .test-tag .who{ margin-top:18px; font-size:13px; color:var(--steel); font-weight:600; }
+
+  /* ---------- CTA BANNER ---------- */
+  .cta-banner{
+    background:var(--gold);
+    padding:64px 0;
+  }
+  .cta-inner{
+    display:flex; align-items:center; justify-content:space-between; gap:30px; flex-wrap:wrap;
+  }
+  .cta-inner h2{ font-size:clamp(24px,3vw,34px); color:var(--navy-deep); max-width:520px; }
+  .cta-actions{ display:flex; gap:16px; flex-wrap:wrap; }
+  .cta-phone{ font-family:'IBM Plex Mono'; font-size:20px; font-weight:600; }
+
+  /* ---------- FOOTER ---------- */
+  footer{ background:var(--navy-deep); color:#B9C6DA; padding:64px 0 26px; }
+  .foot-grid{
+    display:grid; grid-template-columns:1.4fr 1fr 1fr 1fr; gap:40px;
+  }
+  .foot-grid h4{
+    color:#fff; font-size:13px; letter-spacing:0.1em; text-transform:uppercase;
+    font-family:'IBM Plex Mono'; margin-bottom:18px; font-weight:600;
+  }
+  .foot-grid p, .foot-grid a{ font-size:14px; line-height:2; color:#B9C6DA; }
+  .foot-grid a:hover{ color:#fff; }
+  .foot-logo{ display:flex; align-items:center; gap:10px; margin-bottom:16px; }
+  .foot-logo svg{ width:28px; height:28px; }
+  .foot-logo span{ font-family:'Archivo Black'; color:#fff; font-size:17px; }
+  .foot-bottom{
+    margin-top:50px; padding-top:26px; border-top:1px solid rgba(255,255,255,0.1);
+    display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px;
+    font-size:12.5px; color:#7D8AA0;
+  }
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width:900px){
+    .nav-links{ display:none; }
+    .nav-cta .btn-outline{ display:none; }
+    .burger{ display:flex; }
+    .hero-grid{ grid-template-columns:1fr; min-height:auto; }
+    .hero-visual{ padding:0 0 40px; order:-1; }
+    .hero-visual img{ max-height:420px; }
+    .hero-copy{ padding:44px 0 20px; }
+    .process-row{ grid-template-columns:1fr 1fr; row-gap:36px; }
+    .process-row::before{ display:none; }
+    .area{ grid-template-columns:1fr; }
+    .foot-grid{ grid-template-columns:1fr 1fr; }
+    section{ padding:60px 0; }
+  }
+  @media (max-width:560px){
+    .area-list{ grid-template-columns:1fr; }
+    .process-row{ grid-template-columns:1fr; }
+    .foot-grid{ grid-template-columns:1fr; }
+    .cta-inner{ flex-direction:column; align-items:flex-start; }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    html{ scroll-behavior:auto; }
+    *{ transition:none !important; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="wrap">
+    <div class="logo">
+      <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M4 24L24 8L44 24" stroke="#F5B400" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="12" y="24" width="24" height="16" rx="1.5" stroke="#FFFFFF" stroke-width="3"/>
+        <rect x="20" y="30" width="8" height="10" fill="#F5B400"/>
+      </svg>
+      <div class="logo-text">
+        <div class="top">LEOMI</div>
+        <div class="sub">APPLIANCE SOLUTIONS</div>
+      </div>
+    </div>
+    <div class="nav-links">
+      <a href="#services">Services</a>
+      <a href="#why">Why Us</a>
+      <a href="#process">How It Works</a>
+      <a href="#area">Service Area</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <div class="nav-cta">
+      <a href="tel:+254796844777" class="btn btn-outline">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        0796 844 777
+      </a>
+      <a href="#contact" class="btn btn-gold">Get a Quote</a>
+      <button class="burger" aria-label="Open menu" onclick="document.getElementById('mobilePanel').classList.toggle('open')">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+  <div class="mobile-panel" id="mobilePanel">
+    <a href="#services">Services</a>
+    <a href="#why">Why Us</a>
+    <a href="#process">How It Works</a>
+    <a href="#area">Service Area</a>
+    <a href="#reviews">Reviews</a>
+    <a href="#contact">Contact</a>
+    <a href="tel:+254796844777">Call 0796 844 777</a>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" style="padding:0;">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <div class="eyebrow">Nairobi &amp; Kiambu County</div>
+      <h1 class="headline">Keeping your home running <span class="accent">smoothly.</span></h1>
+      <p class="lede">Same-week appliance repair from technicians who show up on time, diagnose the real problem, and fix it right the first time — fridges, washers, ACs, microwaves, ovens and cooktops.</p>
+      <div class="hero-tagline">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>
+        WE REPAIR. YOU RELAX.
+      </div>
+      <div class="hero-actions">
+        <a href="tel:+254796844777" class="btn btn-gold">Call 0796 844 777</a>
+        <a href="#services" class="btn btn-outline">See what we fix</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <img src="assets/leomi-flyer.png" alt="LEOMI Appliance Solutions technician ready for a home repair call-out">
+    </div>
+  </div>
+</section>
+
+<!-- TRUST STRIP -->
+<div class="trust">
+  <div class="wrap">
+    <div class="trust-item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M13 2L3 14h7l-1 8 11-14h-7l1-6z"/></svg>
+      Fast Response
+    </div>
+    <div class="trust-item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 12l2 2 4-4M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6l8-4z"/></svg>
+      Quality Work
+    </div>
+    <div class="trust-item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+      On-Time Service
+    </div>
+    <div class="trust-item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 1v3M12 20v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M1 12h3M20 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/><circle cx="12" cy="12" r="4"/></svg>
+      Affordable Prices
+    </div>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section id="services" class="light">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">What we fix</div>
+      <h2>Five appliances. One technician you can trust.</h2>
+      <p>Every job starts with a straight answer: what's wrong, what it costs, and how long it takes. No guesswork, no inflated quotes.</p>
+    </div>
+    <div class="tag-grid">
+
+      <div class="tag">
+        <span class="tag-no">TAG NO. 01</span>
+        <div class="icon-wrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="1.5"/><line x1="5" y1="10" x2="19" y2="10"/><line x1="8" y1="5" x2="8" y2="7"/><line x1="8" y1="13" x2="8" y2="15"/></svg>
+        </div>
+        <h3>Refrigerator Repair</h3>
+        <p>Not cooling, freezer icing up, strange noises or a leaking seal — we diagnose and repair the same visit where possible.</p>
+        <ul><li>Cooling &amp; thermostat faults</li><li>Compressor &amp; gas top-up</li><li>Door seals &amp; drainage</li></ul>
+      </div>
+
+      <div class="tag">
+        <span class="tag-no">TAG NO. 02</span>
+        <div class="icon-wrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="12" cy="13" r="5"/><circle cx="7" cy="6.5" r="0.8" fill="currentColor" stroke="none"/></svg>
+        </div>
+        <h3>Washing Machine Repair</h3>
+        <p>Won't spin, won't drain, leaking from underneath, or stuck mid-cycle — front-load and top-load, all major brands.</p>
+        <ul><li>Drainage &amp; spin issues</li><li>Drum bearings</li><li>Control board faults</li></ul>
+      </div>
+
+      <div class="tag">
+        <span class="tag-no">TAG NO. 03</span>
+        <div class="icon-wrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="20" height="9" rx="1.5"/><path d="M8 15v3M16 15v3M5 22h4M15 22h4"/></svg>
+        </div>
+        <h3>Air Conditioner Repair &amp; Service</h3>
+        <p>Weak cooling, water dripping indoors, or a unit that's simply overdue for a service — split and window units.</p>
+        <ul><li>Gas refill &amp; leak checks</li><li>Deep cleaning &amp; servicing</li><li>New unit installation</li></ul>
+      </div>
+
+      <div class="tag">
+        <span class="tag-no">TAG NO. 04</span>
+        <div class="icon-wrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="1.5"/><rect x="5" y="7" width="10" height="10" rx="1"/><line x1="18" y1="8" x2="18" y2="8.01"/><line x1="18" y1="11" x2="18" y2="11.01"/></svg>
+        </div>
+        <h3>Microwave Oven Repair</h3>
+        <p>Not heating, sparking inside, a door that won't latch, or a dead display — we test it safely before handing it back.</p>
+        <ul><li>Heating element faults</li><li>Door switch replacement</li><li>Electrical &amp; fuse issues</li></ul>
+      </div>
+
+      <div class="tag">
+        <span class="tag-no">TAG NO. 05</span>
+        <div class="icon-wrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="1.5"/><circle cx="7.5" cy="7.5" r="1.4"/><circle cx="12" cy="7.5" r="1.4"/><circle cx="16.5" cy="7.5" r="1.4"/><rect x="5" y="12" width="14" height="6" rx="1"/></svg>
+        </div>
+        <h3>Oven &amp; Cooktop Repair</h3>
+        <p>Uneven baking, ignition that won't catch, a faulty thermostat, or a suspected gas leak — gas and electric models.</p>
+        <ul><li>Ignition &amp; burner faults</li><li>Thermostat calibration</li><li>Gas safety checks</li></ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section id="why" class="why">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">Why homes in Nairobi &amp; Kiambu choose us</div>
+      <h2 style="color:#fff;">Reliability isn't a slogan here — it's the appointment we keep.</h2>
+    </div>
+    <div class="why-grid">
+      <div class="why-item">
+        <div class="icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 21a8 8 0 0 0-16 0"/><circle cx="12" cy="7" r="4"/></svg></div>
+        <h3>Experienced Technicians</h3>
+        <p>Trained on the brands most common in Kenyan homes — LG, Samsung, Hisense, Ramtons, Von, Mika, Bosch and more.</p>
+      </div>
+      <div class="why-item">
+        <div class="icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M14 9V5a3 3 0 0 0-6 0v4M5 9h14l-1 11H6L5 9z"/></svg></div>
+        <h3>Satisfaction Guaranteed</h3>
+        <p>A job isn't finished until your appliance is actually working — we test before we pack up our tools.</p>
+      </div>
+      <div class="why-item">
+        <div class="icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></div>
+        <h3>On-Time Service</h3>
+        <p>We book a window and stick to it. If we're running late, we call — you don't wait around guessing.</p>
+      </div>
+      <div class="why-item">
+        <div class="icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.09A1.7 1.7 0 0 0 9 19.4a1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.55-1H3a2 2 0 1 1 0-4h.09A1.7 1.7 0 0 0 4.6 9a1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.6a1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.55 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.7 1.7 0 0 0 19.4 9a1.7 1.7 0 0 0 1.55 1H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.55 1z"/></svg></div>
+        <h3>All Major Brands</h3>
+        <p>One technician for the whole house, whatever's fitted in your kitchen or laundry room.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="process" class="light">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">How it works</div>
+      <h2>From phone call to fixed appliance.</h2>
+      <p>Four steps, most of which happen in a single visit.</p>
+    </div>
+    <div class="process-row">
+      <div class="process-step">
+        <div class="process-num">01</div>
+        <h3>Call or WhatsApp</h3>
+        <p>Tell us the appliance and what it's doing (or not doing). Send a photo or short video if it helps.</p>
+      </div>
+      <div class="process-step">
+        <div class="process-num">02</div>
+        <h3>We book a visit</h3>
+        <p>Same-day slots in Nairobi and Kiambu where possible, or the next convenient time for you.</p>
+      </div>
+      <div class="process-step">
+        <div class="process-num">03</div>
+        <h3>Diagnosis &amp; quote</h3>
+        <p>Our technician inspects the appliance and gives you a clear price before any work begins.</p>
+      </div>
+      <div class="process-step">
+        <div class="process-num">04</div>
+        <h3>Fixed on the spot</h3>
+        <p>Most repairs are completed the same visit. If a part needs ordering, we tell you exactly when we'll return.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICE AREA -->
+<section id="area">
+  <div class="wrap area">
+    <div>
+      <div class="eyebrow">Where we work</div>
+      <h2>Based in Kiambu. Covering Nairobi and the wider county.</h2>
+      <p style="margin-top:14px; color:var(--steel); font-size:15.5px; line-height:1.65;">
+        We're based in Juja and cover appliance call-outs across Nairobi and Kiambu County — including these areas:
+      </p>
+      <div class="area-list">
+        <div><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5"><path d="M12 21s-7-6.5-7-11a7 7 0 0 1 14 0c0 4.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg> Juja</div>
+        <div><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5"><path d="M12 21s-7-6.5-7-11a7 7 0 0 1 14 0c0 4.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg> Thika</div>
+        <div><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5"><path d="M12 21s-7-6.5-7-11a7 7 0 0 1 14 0c0 4.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg> Ruiru</div>
+        <div><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5"><path d="M12 21s-7-6.5-7-11a7 7 0 0 1 14 0c0 4.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg> Kikuyu</div>
+        <div><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5"><path d="M12 21s-7-6.5-7-11a7 7 0 0 1 14 0c0 4.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg> Limuru</div>
+        <div><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5"><path d="M12 21s-7-6.5-7-11a7 7 0 0 1 14 0c0 4.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg> Ruaka &amp; Kasarani</div>
+        <div><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5"><path d="M12 21s-7-6.5-7-11a7 7 0 0 1 14 0c0 4.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg> Westlands &amp; Kilimani</div>
+        <div><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5"><path d="M12 21s-7-6.5-7-11a7 7 0 0 1 14 0c0 4.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg> Nairobi CBD</div>
+      </div>
+    </div>
+    <div class="area-map">
+      <div class="pin-badge">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 21s-7-6.5-7-11a7 7 0 0 1 14 0c0 4.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+        Home base: Juja, Kiambu
+      </div>
+      <h3>Not sure if we cover your area?</h3>
+      <p>Call or WhatsApp us with your location — if it's within reach of Nairobi or Kiambu County, we'll get a technician to you.</p>
+      <div class="base mono">ONE CALL. WE FIX IT ALL.</div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="reviews" class="light">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">From homes we've fixed</div>
+      <h2>What customers say after the technician leaves.</h2>
+    </div>
+    <div class="test-grid">
+      <div class="test-tag">
+        <span class="stars">★★★★★</span>
+        <p>"Our fridge stopped cooling on a Saturday and I expected to wait days. Someone was at the house that afternoon and had it running again before evening."</p>
+        <div class="who">— Wanjiku M., Ruiru</div>
+      </div>
+      <div class="test-tag">
+        <span class="stars">★★★★★</span>
+        <p>"The washing machine had been leaking for weeks. The technician found a worn drum bearing, explained it clearly, and quoted before touching anything."</p>
+        <div class="who">— Brian K., Kasarani</div>
+      </div>
+      <div class="test-tag">
+        <span class="stars">★★★★★</span>
+        <p>"Booked an AC service ahead of the hot season. Punctual, tidy, and the unit is noticeably cooler now. Will call again for the cooktop."</p>
+        <div class="who">— Faith N., Kikuyu</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BANNER -->
+<div class="cta-banner">
+  <div class="wrap cta-inner">
+    <h2>Appliance acting up? One call. We fix it all.</h2>
+    <div class="cta-actions">
+      <a href="tel:+254796844777" class="btn btn-navy cta-phone">Call 0796 844 777</a>
+      <a href="mailto:mwangemileonard50@gmail.com" class="btn btn-outline" style="border-color:var(--navy-deep); color:var(--navy-deep);">Email Us</a>
+    </div>
+  </div>
+</div>
+
+<!-- CONTACT / FOOTER -->
+<footer id="contact">
+  <div class="wrap foot-grid">
+    <div>
+      <div class="foot-logo">
+        <svg viewBox="0 0 48 48" fill="none"><path d="M4 24L24 8L44 24" stroke="#F5B400" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><rect x="12" y="24" width="24" height="16" rx="1.5" stroke="#FFFFFF" stroke-width="3"/><rect x="20" y="30" width="8" height="10" fill="#F5B400"/></svg>
+        <span>LEOMI</span>
+      </div>
+      <p style="max-width:280px;">Fast, reliable and trusted appliance repair for homes across Nairobi and Kiambu County. Refrigerators, washing machines, air conditioners, microwaves, ovens and cooktops — one call away.</p>
+    </div>
+    <div>
+      <h4>Contact</h4>
+      <p><a href="tel:+254796844777">0796 844 777</a></p>
+      <p><a href="mailto:mwangemileonard50@gmail.com">mwangemileonard50@gmail.com</a></p>
+      <p>Juja, Kiambu County, Kenya</p>
+    </div>
+    <div>
+      <h4>Company</h4>
+      <p><a href="#services">Services</a></p>
+      <p><a href="#why">Why Us</a></p>
+      <p><a href="#area">Service Area</a></p>
+      <p><a href="#reviews">Reviews</a></p>
+    </div>
+    <div>
+      <h4>Hours</h4>
+      <p>Mon – Sat: 7:00 AM – 7:00 PM</p>
+      <p>Sunday: Emergency call-outs only</p>
+    </div>
+  </div>
+  <div class="wrap foot-bottom">
+    <span>© <span id="year"></span> LEOMI Appliance Solutions. All rights reserved.</span>
+    <span>Fast. Reliable. Trusted.</span>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+  document.querySelectorAll('.mobile-panel a').forEach(function(link){
+    link.addEventListener('click', function(){
+      document.getElementById('mobilePanel').classList.remove('open');
+    });
+  });
+</script>
+
+</body>
+</html>
